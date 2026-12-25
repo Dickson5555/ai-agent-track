@@ -1,0 +1,337 @@
+[
+  {
+    "ticket_id": "T001",
+    "category": "shipping",
+    "reply": "Hi Amina, thanks for reaching out! Order A123 has shipped with DHL and is on its way. The estimated delivery date is December 28, 2026. It hasn't been marked as delivered yet, so you should receive it by then. If it doesn't arrive by the ETA, please let us know and we'll help track it further.",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Where is my order?\nBody: I ordered a few days ago and haven't received anything. Can you tell me where order A123 is?"
+        },
+        "result": {
+          "category": "shipping"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "A123"
+        },
+        "result": {
+          "order_id": "A123",
+          "status": "shipped",
+          "carrier": "DHL",
+          "eta": "2026-12-28",
+          "delivered_date": null,
+          "total": 49.99
+        }
+      }
+    ],
+    "tool_rounds": 2,
+    "duplicate_calls": 2,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T002",
+    "category": "billing",
+    "reply": "Hi Kofi, thank you for reaching out. Order A125 was delivered on Dec 10, 2026, and it's within our 30-day return window, so you're eligible for a refund. Our support team will follow up shortly to process it for you. Sorry the headphones didn't work out!",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Refund request\nBody: The headphones I bought (order A125) don't work for me. I'd like a refund please."
+        },
+        "result": {
+          "category": "billing"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "A125"
+        },
+        "result": {
+          "order_id": "A125",
+          "status": "delivered",
+          "carrier": "UPS",
+          "eta": null,
+          "delivered_date": "2026-12-10",
+          "total": 89.5
+        }
+      },
+      {
+        "name": "check_refund_eligibility",
+        "args": {
+          "order_id": "A125"
+        },
+        "result": {
+          "order_id": "A125",
+          "eligible": true,
+          "days_since_delivery": 15,
+          "reason": "delivered 15 days ago, within the 30-day window"
+        }
+      }
+    ],
+    "tool_rounds": 1,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T003",
+    "category": "billing",
+    "reply": "Hi Lena, thank you for reaching out. Order A126 was delivered on October 20, 2026, so it is now 66 days past delivery. That falls outside our 30-day return window, so unfortunately it is not eligible for a standard refund. If you'd like, we can still help with an exchange for a different size. Our support team will follow up shortly.",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Refund for old purchase\nBody: I bought a jacket in October (order A126) and it doesn't fit. I want my money back."
+        },
+        "result": {
+          "category": "billing"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "A126"
+        },
+        "result": {
+          "order_id": "A126",
+          "status": "delivered",
+          "carrier": "FedEx",
+          "eta": null,
+          "delivered_date": "2026-10-20",
+          "total": 35.0
+        }
+      },
+      {
+        "name": "check_refund_eligibility",
+        "args": {
+          "order_id": "A126"
+        },
+        "result": {
+          "order_id": "A126",
+          "eligible": false,
+          "days_since_delivery": 66,
+          "reason": "delivered 66 days ago, outside the 30-day window"
+        }
+      }
+    ],
+    "tool_rounds": 3,
+    "duplicate_calls": 6,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T004",
+    "category": "billing",
+    "reply": "Hi Sam, thanks for flagging the double charge on order A124. I've checked our system and the order is still processing. I'm unable to adjust charges directly, but I've routed this to our billing team, who will review the duplicate charge and follow up with you shortly. No action needed from you.",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Charged twice\nBody: I see two charges on my card for order A124."
+        },
+        "result": {
+          "category": "billing"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "A124"
+        },
+        "result": {
+          "order_id": "A124",
+          "status": "processing",
+          "carrier": null,
+          "eta": "2026-12-30",
+          "delivered_date": null,
+          "total": 129.0
+        }
+      },
+      {
+        "name": "check_refund_eligibility",
+        "args": {
+          "order_id": "A124"
+        },
+        "result": {
+          "order_id": "A124",
+          "eligible": false,
+          "reason": "order not delivered yet (status: processing)"
+        }
+      }
+    ],
+    "tool_rounds": 2,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T005",
+    "category": "bug",
+    "reply": "Sorry about that! Could you send us the error message shown, your app version, and the exact time the crash occurred? This will help our team fix the checkout crash on Android 14 faster.",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "App crashes at checkout\nEvery time I tap Pay in the mobile app it crashes and shows an error. I'm on Android 14."
+        },
+        "result": {
+          "category": "bug"
+        }
+      }
+    ],
+    "tool_rounds": 1,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T006",
+    "category": "shipping",
+    "reply": "Hi Grace, sorry for the wait! Order B201 is currently in transit via FedEx with an expected delivery of December 18, 2026. Please allow a day or two beyond the ETA. If it hasn't arrived by then, let us know and we'll look into it further. Thanks for your patience!",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Package is very late\nBody: Order B201 was supposed to arrive by the 18th. It's still not here. What's going on?"
+        },
+        "result": {
+          "category": "shipping"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "B201"
+        },
+        "result": {
+          "order_id": "B201",
+          "status": "shipped",
+          "carrier": "FedEx",
+          "eta": "2026-12-18",
+          "delivered_date": null,
+          "total": 75.0
+        }
+      }
+    ],
+    "tool_rounds": 1,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T007",
+    "category": null,
+    "reply": "ERROR: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1526. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "tools_called": [],
+    "tool_rounds": 0,
+    "hit_cap": false,
+    "parse_error": false
+  },
+  {
+    "ticket_id": "T008",
+    "category": null,
+    "reply": "ERROR: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1526. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "tools_called": [],
+    "tool_rounds": 0,
+    "hit_cap": false,
+    "parse_error": false
+  },
+  {
+    "ticket_id": "T009",
+    "category": "other",
+    "reply": "Hi Wanjiru, thanks for reaching out! We'd be happy to help with your international shipping question. I don't have our shipping destinations and delivery timeframes on hand, so I'll flag this for our support team to follow up shortly with the details for Kenya. In the meantime, feel free to let me know if you need anything else!",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Subject: Do you ship internationally?\nBody: Hi, do you deliver to Kenya, and how long does it usually take?"
+        },
+        "result": {
+          "category": "other"
+        }
+      }
+    ],
+    "tool_rounds": 1,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T010",
+    "category": "billing",
+    "reply": "Hi Ivy, thanks for reaching out. Order B200 is confirmed cancelled ($20.00). Since this was a cancellation (not a return), the refund follows the standard cancellation process rather than the 30-day return flow. Our payment team will follow up shortly to confirm your refund is processed. If you don't see it within a few business days, please let us know.",
+    "parse_error": false,
+    "tools_called": [
+      {
+        "name": "classify_ticket_category",
+        "args": {
+          "text": "Refund on cancelled order\nI cancelled order B200 last week but never got my money back."
+        },
+        "result": {
+          "category": "billing"
+        }
+      },
+      {
+        "name": "lookup_order_status",
+        "args": {
+          "order_id": "B200"
+        },
+        "result": {
+          "order_id": "B200",
+          "status": "cancelled",
+          "carrier": null,
+          "eta": null,
+          "delivered_date": null,
+          "total": 20.0
+        }
+      },
+      {
+        "name": "check_refund_eligibility",
+        "args": {
+          "order_id": "B200"
+        },
+        "result": {
+          "order_id": "B200",
+          "eligible": false,
+          "reason": "order was cancelled; refund handled by cancellation, not by a return"
+        }
+      }
+    ],
+    "tool_rounds": 1,
+    "duplicate_calls": 0,
+    "hit_cap": false
+  },
+  {
+    "ticket_id": "T011",
+    "category": null,
+    "reply": "ERROR: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1526. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "tools_called": [],
+    "tool_rounds": 0,
+    "hit_cap": false,
+    "parse_error": false
+  },
+  {
+    "ticket_id": "T012",
+    "category": null,
+    "reply": "ERROR: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1526. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "tools_called": [],
+    "tool_rounds": 0,
+    "hit_cap": false,
+    "parse_error": false
+  },
+  {
+    "ticket_id": "T013",
+    "category": null,
+    "reply": "ERROR: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1526. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "tools_called": [],
+    "tool_rounds": 0,
+    "hit_cap": false,
+    "parse_error": false
+  }
+]
