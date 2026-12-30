@@ -1,0 +1,5 @@
+Account and App Support Policy
+
+Password reset: Password reset links expire after 1 hour. If a link does not work, the customer should request a new one.
+
+App problems: For crashes or errors, support needs the device model, operating system version and app version. Technical issues are passed to the engineering team, who respond within 2 business days.

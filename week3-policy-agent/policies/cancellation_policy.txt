@@ -1,0 +1,7 @@
+Cancellation Policy
+
+When you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.
+
+Shipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.
+
+How cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy.

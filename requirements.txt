@@ -1,3 +1,5 @@
 groq
 python-dotenv
 ipykernel
+numpy
+google-genai
