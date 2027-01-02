@@ -3,3 +3,5 @@ python-dotenv
 ipykernel
 numpy
 google-genai
+fastapi
+uvicorn

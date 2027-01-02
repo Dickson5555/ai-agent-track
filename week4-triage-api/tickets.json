@@ -1,0 +1,15 @@
+[
+  {"id": "T001", "subject": "Where is my order?", "body": "I ordered a few days ago and haven't received anything. Can you tell me where order A123 is?", "customer_email": "amina@example.com", "order_id": "A123"},
+  {"id": "T002", "subject": "Refund request", "body": "The headphones I bought (order A125) don't work for me. I'd like a refund please.", "customer_email": "kofi@example.com", "order_id": "A125"},
+  {"id": "T003", "subject": "Refund for old purchase", "body": "I bought a jacket in October (order A126) and it doesn't fit. I want my money back.", "customer_email": "lena@example.com", "order_id": "A126"},
+  {"id": "T004", "subject": "Charged twice", "body": "I see two charges on my card for order A124. Please fix this.", "customer_email": "sam@example.com", "order_id": "A124"},
+  {"id": "T005", "subject": "App crashes at checkout", "body": "Every time I tap Pay in the mobile app it crashes and shows an error. I'm on Android 14.", "customer_email": "yaw@example.com", "order_id": null},
+  {"id": "T006", "subject": "Package is very late", "body": "Order B201 was supposed to arrive by the 18th. It's still not here. What's going on?", "customer_email": "grace@example.com", "order_id": "B201"},
+  {"id": "T007", "subject": "Cancel my order", "body": "I made a mistake on order A124 and want to cancel it before it ships.", "customer_email": "sam@example.com", "order_id": "A124"},
+  {"id": "T008", "subject": "I want a refund", "body": "This product wasn't what I expected. Please refund me.", "customer_email": "ben@example.com", "order_id": null},
+  {"id": "T009", "subject": "Do you ship internationally?", "body": "Hi, do you deliver to Kenya, and how long does it usually take?", "customer_email": "wanjiru@example.com", "order_id": null},
+  {"id": "T010", "subject": "Refund on cancelled order", "body": "I cancelled order B200 last week but never got my money back.", "customer_email": "ivy@example.com", "order_id": "B200"},
+  {"id": "T011", "subject": "Item arrived damaged", "body": "My order B202 arrived with a cracked screen. I'd like a refund or a replacement.", "customer_email": "omar@example.com", "order_id": "B202"},
+  {"id": "T012", "subject": "Can't reset password", "body": "The reset password link gives me a 500 error every time I click it.", "customer_email": "nina@example.com", "order_id": null},
+  {"id": "T013", "subject": "Refund for order Z999", "body": "Please refund order Z999, I never received it.", "customer_email": "paul@example.com", "order_id": "Z999"}
+]

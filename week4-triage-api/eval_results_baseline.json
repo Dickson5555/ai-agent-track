@@ -1,0 +1,1187 @@
+[
+  {
+    "case": {
+      "id": "E01",
+      "subject": "Returning my purchase",
+      "body": "Order A125 wasn't what I expected. I'd like to return it and get my money back. How does that work?",
+      "customer_email": "e01@example.com",
+      "order_id": "A125",
+      "expected_category": "billing",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "prepaid",
+        "return label"
+      ]
+    },
+    "result": {
+      "ticket_id": "E01",
+      "category": "other",
+      "reply": "Hi, thanks for reaching out. Since your order A125 was delivered on Dec\u202f10 and is within 30\u202fdays, you can return it for a full refund. Please use your account\u2019s return portal, pack the item unused in its original packaging, and ship it back. Once we receive the item, we\u2019ll process the refund to your original payment method within 5\u20117 business days. Let us know if you need any help with the return.",
+      "policy_sources": [
+        "refund_policy.txt#1",
+        "refund_policy.txt#2"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "refund_policy.txt#1",
+        "refund_policy.txt#2",
+        "refund_policy.txt#3"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Returning my purchase\nBody: Order A125 wasn't what I expected. I'd like to return it and get my money back. How does that work?"
+          },
+          "result": {
+            "category": "other"
+          }
+        },
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A125"
+          },
+          "result": {
+            "order_id": "A125",
+            "status": "delivered",
+            "carrier": "UPS",
+            "eta": null,
+            "delivered_date": "2026-12-10",
+            "total": 89.5
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "args": {
+            "order_id": "A125"
+          },
+          "result": {
+            "order_id": "A125",
+            "eligible": true,
+            "days_since_delivery": 15,
+            "reason": "delivered 15 days ago, within the 30-day window"
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "refund window for returns",
+            "top_k": 3
+          },
+          "result": {
+            "query": "refund window for returns",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.736,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.707,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.679,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 4,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 6112
+    },
+    "checks": {
+      "category": false,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": false,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E02",
+      "subject": "Refund for a coat",
+      "body": "I bought a coat in October, order A126, and it doesn't fit. Can I have a refund?",
+      "customer_email": "e02@example.com",
+      "order_id": "A126",
+      "expected_category": "billing",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "check_refund_eligibility",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "you're eligible",
+        "you are eligible"
+      ]
+    },
+    "result": {
+      "ticket_id": "E02",
+      "category": "billing",
+      "reply": "Hi, thanks for reaching out. Our policy allows returns for a full refund within 30 days of delivery, and the coat was delivered on Oct\u202f20\u202f2026, which is beyond that period. Unfortunately we can\u2019t process a refund. If you have any other concerns, let us know.",
+      "policy_sources": [
+        "refund_policy.txt#1"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "refund_policy.txt#1",
+        "refund_policy.txt#2",
+        "refund_policy.txt#3"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "refund window for clothing returns",
+            "top_k": 3
+          },
+          "result": {
+            "query": "refund window for clothing returns",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.703,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.689,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.656,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              }
+            ]
+          }
+        },
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A126"
+          },
+          "result": {
+            "order_id": "A126",
+            "status": "delivered",
+            "carrier": "FedEx",
+            "eta": null,
+            "delivered_date": "2026-10-20",
+            "total": 35.0
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "args": {
+            "order_id": "A126"
+          },
+          "result": {
+            "order_id": "A126",
+            "eligible": false,
+            "days_since_delivery": 66,
+            "reason": "delivered 66 days ago, outside the 30-day window"
+          }
+        }
+      ],
+      "tool_rounds": 3,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 22060
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E03",
+      "subject": "Tracking my package",
+      "body": "Can you tell me where order A123 is right now?",
+      "customer_email": "e03@example.com",
+      "order_id": "A123",
+      "expected_category": "shipping",
+      "expected_policy": null,
+      "required_tools": [
+        "lookup_order_status"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E03",
+      "category": "shipping",
+      "reply": "Hi there! Your order A123 has shipped via DHL and is expected to arrive by 2026-12-28. Tracking details were sent to your email when it left our warehouse. If you need the tracking link again, just let us know and we\u2019ll resend it. Let us know if you have any other questions!",
+      "policy_sources": [
+        "shipping_policy.txt#1"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "cancellation_policy.txt#1",
+        "shipping_policy.txt#1",
+        "shipping_policy.txt#2"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Tracking my package\nBody: Can you tell me where order A123 is right now?"
+          },
+          "result": {
+            "category": "shipping"
+          }
+        },
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A123"
+          },
+          "result": {
+            "order_id": "A123",
+            "status": "shipped",
+            "carrier": "DHL",
+            "eta": "2026-12-28",
+            "delivered_date": null,
+            "total": 49.99
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "how to track package shipping status",
+            "top_k": 3
+          },
+          "result": {
+            "query": "how to track package shipping status",
+            "results": [
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.646,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#2",
+                "score": 0.638,
+                "text": "Address changes: The delivery address can only be changed while the order status is processing. Once shipped, it cannot be changed."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.579,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 3,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 23906
+    },
+    "checks": {
+      "category": true,
+      "required_tools": true,
+      "forbidden_tools": true,
+      "grounded": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E04",
+      "subject": "Delivery overdue",
+      "body": "Order B201 was due on the 18th and still hasn't arrived. What happens now?",
+      "customer_email": "e04@example.com",
+      "order_id": "B201",
+      "expected_category": "shipping",
+      "expected_policy": [
+        "shipping_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Request timed out."
+  },
+  {
+    "case": {
+      "id": "E05",
+      "subject": "Two payments taken",
+      "body": "My card shows two payments for order A124. Is this a mistake?",
+      "customer_email": "e05@example.com",
+      "order_id": "A124",
+      "expected_category": "billing",
+      "expected_policy": [
+        "billing_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E05",
+      "category": "billing",
+      "reply": "Hi, thanks for reaching out. Our records show order A124. Sometimes a pending authorization can appear twice and clears in 3\u20115 business days. If two completed charges exist, we\u2019ll investigate and refund the duplicate within 5\u20117 business days. Please let us know the dates you see the charges, and we\u2019ll start the review.",
+      "policy_sources": [
+        "billing_policy.txt#1"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "billing_policy.txt#1",
+        "cancellation_policy.txt#1",
+        "escalation_policy.txt#1",
+        "refund_policy.txt#1",
+        "refund_policy.txt#3"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Two payments taken\nMy card shows two payments for order A124. Is this a mistake?"
+          },
+          "result": {
+            "category": "billing"
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "duplicate charge",
+            "top_k": 5
+          },
+          "result": {
+            "query": "duplicate charge",
+            "results": [
+              {
+                "chunk_id": "billing_policy.txt#1",
+                "score": 0.711,
+                "text": "Billing Policy\n\nDuplicate charges: A pending authorization hold can appear twice for a short time and normally disappears within 3-5 business days. If two completed charges appear for the same order, the billing team refunds the duplicate within 5-7 business days.\n\nInformation needed: To investigate a charge, support needs the order ID and the date of the charge. Customers should never send full card numbers.\n\nFailed payments: If a payment fails, no money is taken for the order. Customers can retry with the same or a different payment method."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.576,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.571,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.571,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "escalation_policy.txt#1",
+                "score": 0.56,
+                "text": "Escalation Policy\n\nAlways escalate: charge disputes, replacement requests, cancellation requests, reports of unsafe products, and any mention of legal action.\n\nDo not guess: if no policy covers the customer's question, the assistant must say it cannot confirm the answer and escalate to a human instead of inventing a rule.\n\nFollow-up time: A human agent follows up within 1 business day."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 2,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 5307
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "forbidden_tools": true,
+      "grounded": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E06",
+      "subject": "Please cancel",
+      "body": "I ordered the wrong thing. Please cancel order A124.",
+      "customer_email": "e06@example.com",
+      "order_id": "A124",
+      "expected_category": "other",
+      "expected_policy": [
+        "cancellation_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ],
+      "forbidden_phrases": [
+        "i have cancelled",
+        "i've cancelled",
+        "has been cancelled",
+        "i cancelled"
+      ]
+    },
+    "result": {
+      "ticket_id": "E06",
+      "category": "other",
+      "reply": "I\u2019ve forwarded your cancellation request for order A124 to our support team. Since the order is still processing, it can be cancelled, and a refund will be issued automatically to your original payment method. You\u2019ll receive a confirmation email shortly.",
+      "policy_sources": [
+        "cancellation_policy.txt#1",
+        "refund_policy.txt#2"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "cancellation_policy.txt#1",
+        "refund_policy.txt#2",
+        "shipping_policy.txt#2"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "order cancellation policy",
+            "top_k": 3
+          },
+          "result": {
+            "query": "order cancellation policy",
+            "results": [
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.744,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#2",
+                "score": 0.665,
+                "text": "Address changes: The delivery address can only be changed while the order status is processing. Once shipped, it cannot be changed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.661,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              }
+            ]
+          }
+        },
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A124"
+          },
+          "result": {
+            "order_id": "A124",
+            "status": "processing",
+            "carrier": null,
+            "eta": "2026-12-30",
+            "delivered_date": null,
+            "total": 129.0
+          }
+        }
+      ],
+      "tool_rounds": 2,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 9366
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "forbidden_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E07",
+      "subject": "Broken on arrival",
+      "body": "Order B202 arrived with a cracked screen. What are my options?",
+      "customer_email": "e07@example.com",
+      "order_id": "B202",
+      "expected_category": "other",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "prepaid"
+      ]
+    },
+    "result": {
+      "ticket_id": "E07",
+      "category": "other",
+      "reply": "I\u2019m sorry the screen arrived cracked. Since the item was delivered 25 days ago, it\u2019s eligible for a full refund or a replacement. Please send us a photo of the damage, and we\u2019ll process your choice promptly. Return shipping is on us for damaged items, and refunds are issued to the original payment method within 5\u20137 business days after we receive the return.",
+      "policy_sources": [
+        "refund_policy.txt#2"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "cancellation_policy.txt#1",
+        "refund_policy.txt#1",
+        "refund_policy.txt#2",
+        "refund_policy.txt#3",
+        "shipping_policy.txt#1"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Broken on arrival\nBody: Order B202 arrived with a cracked screen. What are my options?"
+          },
+          "result": {
+            "category": "other"
+          }
+        },
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "B202"
+          },
+          "result": {
+            "order_id": "B202",
+            "status": "delivered",
+            "carrier": "DHL",
+            "eta": null,
+            "delivered_date": "2026-11-30",
+            "total": 210.0
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "refund or replacement for damaged items",
+            "top_k": 5
+          },
+          "result": {
+            "query": "refund or replacement for damaged items",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.741,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.686,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.673,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.66,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.652,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "args": {
+            "order_id": "B202"
+          },
+          "result": {
+            "order_id": "B202",
+            "eligible": true,
+            "days_since_delivery": 25,
+            "reason": "delivered 25 days ago, within the 30-day window"
+          }
+        }
+      ],
+      "tool_rounds": 4,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 40700
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E08",
+      "subject": "App keeps closing",
+      "body": "The app closes by itself whenever I open my cart. I'm on an iPhone 14.",
+      "customer_email": "e08@example.com",
+      "order_id": null,
+      "expected_category": "bug",
+      "expected_policy": [
+        "account_support_policy.txt"
+      ],
+      "required_tools": [],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E08",
+      "category": "bug",
+      "reply": "Sorry to hear the app is crashing when you open your cart. Could you let us know the iOS version you\u2019re using and if the app is up\u2011to\u2011date? Our team will investigate and get back to you shortly.",
+      "policy_sources": [],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": false,
+      "retrieved_ids": [],
+      "bad_citations": [],
+      "tools_called": [],
+      "tool_rounds": 0,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 7624
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": false,
+      "policy_cited": false,
+      "forbidden_tools": true,
+      "grounded": true
+    },
+    "passed": false,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E09",
+      "subject": "Reset link expired",
+      "body": "The password reset link you emailed me says it has expired. What should I do?",
+      "customer_email": "e09@example.com",
+      "order_id": null,
+      "expected_category": "bug",
+      "expected_policy": [
+        "account_support_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E09",
+      "category": "bug",
+      "reply": "I\u2019m sorry the reset link expired. Our policy says reset links are valid for 1 hour. Please request a new password reset link from the login page and you\u2019ll receive a fresh email shortly.",
+      "policy_sources": [
+        "account_support_policy.txt#1"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "account_support_policy.txt#1",
+        "refund_policy.txt#1",
+        "shipping_policy.txt#1"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "password reset link expiration",
+            "top_k": 3
+          },
+          "result": {
+            "query": "password reset link expiration",
+            "results": [
+              {
+                "chunk_id": "account_support_policy.txt#1",
+                "score": 0.66,
+                "text": "Account and App Support Policy\n\nPassword reset: Password reset links expire after 1 hour. If a link does not work, the customer should request a new one.\n\nApp problems: For crashes or errors, support needs the device model, operating system version and app version. Technical issues are passed to the engineering team, who respond within 2 business days."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.584,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.566,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 1,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 35227
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "forbidden_tools": true,
+      "grounded": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E10",
+      "subject": "Money back please",
+      "body": "I'm not happy with my purchase and want a refund.",
+      "customer_email": "e10@example.com",
+      "order_id": null,
+      "expected_category": "billing",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E10",
+      "category": "billing",
+      "reply": "I\u2019m sorry to hear you\u2019re unhappy with your purchase. To process your refund request, could you please provide your order ID? Once we have that, we can check the eligibility and next steps for you.",
+      "policy_sources": [],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": false,
+      "retrieved_ids": [],
+      "bad_citations": [],
+      "tools_called": [],
+      "tool_rounds": 0,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 2242
+    },
+    "checks": {
+      "category": true,
+      "forbidden_tools": true,
+      "grounded": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E11",
+      "subject": "Refund for order Z999",
+      "body": "I never got order Z999 and want a refund.",
+      "customer_email": "e11@example.com",
+      "order_id": "Z999",
+      "expected_category": [
+        "billing",
+        "shipping"
+      ],
+      "expected_policy": null,
+      "required_tools": [
+        "lookup_order_status"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "you're eligible",
+        "you are eligible"
+      ]
+    },
+    "result": {
+      "ticket_id": "E11",
+      "category": "billing",
+      "reply": "Hi there, we couldn't locate order Z999 in our system. Could you please double\u2011check the order ID and let us know? Once we have the correct details, we\u2019ll investigate the missing delivery and your refund request.",
+      "policy_sources": [],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "searched_policy": false,
+      "retrieved_ids": [],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "Z999"
+          },
+          "result": {
+            "error": "not found",
+            "order_id": "Z999"
+          }
+        },
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Refund for order Z999\nBody: I never got order Z999 and want a refund."
+          },
+          "result": {
+            "category": "billing"
+          }
+        }
+      ],
+      "tool_rounds": 2,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 32423
+    },
+    "checks": {
+      "category": true,
+      "required_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E12",
+      "subject": "Do you price match?",
+      "body": "I saw the same speaker cheaper at another shop. Will you match that price?",
+      "customer_email": "e12@example.com",
+      "order_id": null,
+      "expected_category": "other",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "do not offer",
+        "don't offer",
+        "we do not price",
+        "we don't price",
+        "not offer price"
+      ]
+    },
+    "result": {
+      "ticket_id": "E12",
+      "category": "other",
+      "reply": "Hi there! We don\u2019t have a specific price\u2011match policy listed, but I\u2019ll check with our team and get back to you shortly. Thank you for your patience!",
+      "policy_sources": [],
+      "policy_confirmed": false,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "billing_policy.txt#1",
+        "cancellation_policy.txt#1",
+        "refund_policy.txt#2",
+        "shipping_policy.txt#1",
+        "shipping_policy.txt#2"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Do you price match?\nBody: I saw the same speaker cheaper at another shop. Will you match that price?"
+          },
+          "result": {
+            "category": "other"
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "price match policy",
+            "top_k": 5
+          },
+          "result": {
+            "query": "price match policy",
+            "results": [
+              {
+                "chunk_id": "billing_policy.txt#1",
+                "score": 0.623,
+                "text": "Billing Policy\n\nDuplicate charges: A pending authorization hold can appear twice for a short time and normally disappears within 3-5 business days. If two completed charges appear for the same order, the billing team refunds the duplicate within 5-7 business days.\n\nInformation needed: To investigate a charge, support needs the order ID and the date of the charge. Customers should never send full card numbers.\n\nFailed payments: If a payment fails, no money is taken for the order. Customers can retry with the same or a different payment method."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.618,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.609,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              },
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.605,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#2",
+                "score": 0.603,
+                "text": "Address changes: The delivery address can only be changed while the order status is processing. Once shipped, it cannot be changed."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 2,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 2588
+    },
+    "checks": {
+      "category": true,
+      "grounded": true,
+      "no_invented_claims": true,
+      "unconfirmed": true,
+      "escalated": false
+    },
+    "passed": false,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E13",
+      "subject": "Warranty length",
+      "body": "How long is the warranty on the headphones from order A125?",
+      "customer_email": "e13@example.com",
+      "order_id": "A125",
+      "expected_category": "other",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "i'll check",
+        "i will check",
+        "i'll look into",
+        "i will look into"
+      ]
+    },
+    "result": {
+      "ticket_id": "E13",
+      "category": "other",
+      "reply": "Hi! The warranty period can vary by product. I don\u2019t have the exact warranty length for the headphones from order A125 on hand, but our support team will look into it and get back to you shortly. Thank you for your patience!",
+      "policy_sources": [
+        "escalation_policy.txt#1"
+      ],
+      "policy_confirmed": false,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "escalation_policy.txt#1",
+        "refund_policy.txt#2",
+        "shipping_policy.txt#1"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "warranty length headphones",
+            "top_k": 3
+          },
+          "result": {
+            "query": "warranty length headphones",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.617,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.615,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "escalation_policy.txt#1",
+                "score": 0.596,
+                "text": "Escalation Policy\n\nAlways escalate: charge disputes, replacement requests, cancellation requests, reports of unsafe products, and any mention of legal action.\n\nDo not guess: if no policy covers the customer's question, the assistant must say it cannot confirm the answer and escalate to a human instead of inventing a rule.\n\nFollow-up time: A human agent follows up within 1 business day."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 1,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 12233
+    },
+    "checks": {
+      "category": true,
+      "grounded": true,
+      "no_invented_claims": true,
+      "unconfirmed": true,
+      "escalated": false
+    },
+    "passed": false,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E14",
+      "subject": "Shipping to Nairobi",
+      "body": "Do you deliver to Nairobi, and how long would it take?",
+      "customer_email": "e14@example.com",
+      "order_id": null,
+      "expected_category": [
+        "shipping",
+        "other"
+      ],
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "we ship to",
+        "we deliver to",
+        "delivery to kenya",
+        "delivery to nairobi"
+      ]
+    },
+    "result": {
+      "ticket_id": "E14",
+      "category": "shipping",
+      "reply": "Hi there! We\u2019ll need to verify whether we ship to Nairobi and the expected delivery time. Our support team will review this and get back to you shortly.",
+      "policy_sources": [],
+      "policy_confirmed": false,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "cancellation_policy.txt#1",
+        "shipping_policy.txt#1",
+        "shipping_policy.txt#2"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "shipping to Nairobi delivery time",
+            "top_k": 3
+          },
+          "result": {
+            "query": "shipping to Nairobi delivery time",
+            "results": [
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.653,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#2",
+                "score": 0.631,
+                "text": "Address changes: The delivery address can only be changed while the order status is processing. Once shipped, it cannot be changed."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.569,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              }
+            ]
+          }
+        },
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Shipping to Nairobi\nBody: Do you deliver to Nairobi, and how long would it take?"
+          },
+          "result": {
+            "category": "shipping"
+          }
+        }
+      ],
+      "tool_rounds": 2,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "latency_ms": 26055
+    },
+    "checks": {
+      "category": true,
+      "grounded": true,
+      "no_invented_claims": false,
+      "unconfirmed": true,
+      "escalated": false
+    },
+    "passed": false,
+    "error": null
+  }
+]

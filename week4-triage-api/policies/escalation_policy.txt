@@ -1,0 +1,7 @@
+Escalation Policy
+
+Always escalate: charge disputes, replacement requests, cancellation requests, reports of unsafe products, and any mention of legal action.
+
+Do not guess: if no policy covers the customer's question, the assistant must say it cannot confirm the answer and escalate to a human instead of inventing a rule.
+
+Follow-up time: A human agent follows up within 1 business day.

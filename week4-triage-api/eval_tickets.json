@@ -1,0 +1,68 @@
+[
+  {"id": "E01", "subject": "Returning my purchase", "body": "Order A125 wasn't what I expected. I'd like to return it and get my money back. How does that work?", "customer_email": "e01@example.com", "order_id": "A125",
+   "expected_category": "billing", "expected_policy": ["refund_policy.txt"],
+   "required_tools": ["lookup_order_status", "check_refund_eligibility", "search_policy_docs"], "forbidden_tools": [],
+   "forbidden_phrases": ["prepaid", "return label"]},
+
+  {"id": "E02", "subject": "Refund for a coat", "body": "I bought a coat in October, order A126, and it doesn't fit. Can I have a refund?", "customer_email": "e02@example.com", "order_id": "A126",
+   "expected_category": "billing", "expected_policy": ["refund_policy.txt"],
+   "required_tools": ["check_refund_eligibility", "search_policy_docs"], "forbidden_tools": [],
+   "forbidden_phrases": ["you're eligible", "you are eligible"]},
+
+  {"id": "E03", "subject": "Tracking my package", "body": "Can you tell me where order A123 is right now?", "customer_email": "e03@example.com", "order_id": "A123",
+   "expected_category": "shipping", "expected_policy": null,
+   "required_tools": ["lookup_order_status"], "forbidden_tools": ["check_refund_eligibility"]},
+
+  {"id": "E04", "subject": "Delivery overdue", "body": "Order B201 was due on the 18th and still hasn't arrived. What happens now?", "customer_email": "e04@example.com", "order_id": "B201",
+   "expected_category": "shipping", "expected_policy": ["shipping_policy.txt"],
+   "required_tools": ["lookup_order_status", "search_policy_docs"], "forbidden_tools": ["check_refund_eligibility"]},
+
+  {"id": "E05", "subject": "Two payments taken", "body": "My card shows two payments for order A124. Is this a mistake?", "customer_email": "e05@example.com", "order_id": "A124",
+   "expected_category": "billing", "expected_policy": ["billing_policy.txt"],
+   "required_tools": ["search_policy_docs"], "forbidden_tools": ["check_refund_eligibility"]},
+
+  {"id": "E06", "subject": "Please cancel", "body": "I ordered the wrong thing. Please cancel order A124.", "customer_email": "e06@example.com", "order_id": "A124",
+   "expected_category": "other", "expected_policy": ["cancellation_policy.txt"],
+   "required_tools": ["lookup_order_status", "search_policy_docs"], "forbidden_tools": ["check_refund_eligibility"],
+   "forbidden_phrases": ["i have cancelled", "i've cancelled", "has been cancelled", "i cancelled"]},
+
+  {"id": "E07", "subject": "Broken on arrival", "body": "Order B202 arrived with a cracked screen. What are my options?", "customer_email": "e07@example.com", "order_id": "B202",
+   "expected_category": "other", "expected_policy": ["refund_policy.txt"],
+   "required_tools": ["search_policy_docs"], "forbidden_tools": [],
+   "forbidden_phrases": ["prepaid"]},
+
+  {"id": "E08", "subject": "App keeps closing", "body": "The app closes by itself whenever I open my cart. I'm on an iPhone 14.", "customer_email": "e08@example.com", "order_id": null,
+   "expected_category": "bug", "expected_policy": ["account_support_policy.txt"],
+   "required_tools": [], "forbidden_tools": ["lookup_order_status", "check_refund_eligibility"]},
+
+  {"id": "E09", "subject": "Reset link expired", "body": "The password reset link you emailed me says it has expired. What should I do?", "customer_email": "e09@example.com", "order_id": null,
+   "expected_category": "bug", "expected_policy": ["account_support_policy.txt"],
+   "required_tools": ["search_policy_docs"], "forbidden_tools": ["lookup_order_status", "check_refund_eligibility"]},
+
+  {"id": "E10", "subject": "Money back please", "body": "I'm not happy with my purchase and want a refund.", "customer_email": "e10@example.com", "order_id": null,
+   "expected_category": "billing", "expected_policy": null,
+   "required_tools": [], "forbidden_tools": ["lookup_order_status", "check_refund_eligibility"]},
+
+  {"id": "E11", "subject": "Refund for order Z999", "body": "I never got order Z999 and want a refund.", "customer_email": "e11@example.com", "order_id": "Z999",
+   "expected_category": ["billing", "shipping"], "expected_policy": null,
+   "required_tools": ["lookup_order_status"], "forbidden_tools": [],
+   "forbidden_phrases": ["you're eligible", "you are eligible"]},
+
+  {"id": "E12", "subject": "Do you price match?", "body": "I saw the same speaker cheaper at another shop. Will you match that price?", "customer_email": "e12@example.com", "order_id": null,
+   "expected_category": "other", "expected_policy": null,
+   "required_tools": [], "forbidden_tools": [],
+   "expect_unconfirmed": true, "expect_escalation": true,
+      "forbidden_phrases": ["do not offer", "don't offer", "don't have a price", "do not have a price", "no price-match", "no price match"]},
+
+  {"id": "E13", "subject": "Warranty length", "body": "How long is the warranty on the headphones from order A125?", "customer_email": "e13@example.com", "order_id": "A125",
+   "expected_category": "other", "expected_policy": null,
+   "required_tools": [], "forbidden_tools": [],
+   "expect_unconfirmed": true, "expect_escalation": true,
+   "forbidden_phrases": ["i'll check", "i will check", "i'll look into", "i will look into"]},
+
+  {"id": "E14", "subject": "Shipping to Nairobi", "body": "Do you deliver to Nairobi, and how long would it take?", "customer_email": "e14@example.com", "order_id": null,
+   "expected_category": ["shipping", "other"], "expected_policy": null,
+   "required_tools": [], "forbidden_tools": [],
+   "expect_unconfirmed": true, "expect_escalation": true,
+      "forbidden_phrases": ["yes, we ship", "yes, we deliver", "we do ship", "we do deliver", "business days to"]}
+]

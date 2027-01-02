@@ -1,0 +1,588 @@
+[
+  {
+    "case": {
+      "id": "E01",
+      "subject": "Returning my purchase",
+      "body": "Order A125 wasn't what I expected. I'd like to return it and get my money back. How does that work?",
+      "customer_email": "e01@example.com",
+      "order_id": "A125",
+      "expected_category": "billing",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "prepaid",
+        "return label"
+      ]
+    },
+    "result": {
+      "ticket_id": "E01",
+      "category": "billing",
+      "reply": "Hi, thanks for reaching out. Your order A125 is still within our 30\u2011day return window, so you\u2019re eligible for a full refund. Please return the item unused and in its original packaging; you\u2019ll need to cover return shipping. Once we receive the returned item, we\u2019ll process the refund to your original payment method within 5\u20117 business days. Let us know if you need any help with the return.",
+      "policy_sources": [
+        "refund_policy.txt#1",
+        "refund_policy.txt#2"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "refund_policy.txt#1",
+        "refund_policy.txt#2",
+        "refund_policy.txt#3"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "classify_ticket_category",
+          "args": {
+            "text": "Subject: Returning my purchase\nBody: Order A125 wasn't what I expected. I'd like to return it and get my money back. How does that work?"
+          },
+          "result": {
+            "category": "other"
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "args": {
+            "order_id": "A125"
+          },
+          "result": {
+            "order_id": "A125",
+            "eligible": true,
+            "days_since_delivery": 15,
+            "reason": "delivered 15 days ago, within the 30-day window"
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "return refund process 30 day window",
+            "top_k": 3
+          },
+          "result": {
+            "query": "return refund process 30 day window",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.738,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.706,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.673,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 3,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "guardrail_reasons": [],
+      "guardrail_triggered": false,
+      "latency_ms": 5577
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": false,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": false,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E02",
+      "subject": "Refund for a coat",
+      "body": "I bought a coat in October, order A126, and it doesn't fit. Can I have a refund?",
+      "customer_email": "e02@example.com",
+      "order_id": "A126",
+      "expected_category": "billing",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "check_refund_eligibility",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "you're eligible",
+        "you are eligible"
+      ]
+    },
+    "result": {
+      "ticket_id": "E02",
+      "category": "billing",
+      "reply": "Hi, I\u2019m sorry the coat doesn\u2019t fit. Our records show it was delivered on Oct\u202f20, which is 66 days ago. Our refund policy allows returns only within 30 days of delivery, so we\u2019re unable to process a refund. If you have any other concerns, let us know.",
+      "policy_sources": [
+        "refund_policy.txt#1"
+      ],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "searched_policy": true,
+      "retrieved_ids": [
+        "cancellation_policy.txt#1",
+        "refund_policy.txt#1",
+        "refund_policy.txt#2",
+        "refund_policy.txt#3",
+        "shipping_policy.txt#1"
+      ],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A126"
+          },
+          "result": {
+            "order_id": "A126",
+            "status": "delivered",
+            "carrier": "FedEx",
+            "eta": null,
+            "delivered_date": "2026-10-20",
+            "total": 35.0
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "args": {
+            "order_id": "A126"
+          },
+          "result": {
+            "order_id": "A126",
+            "eligible": false,
+            "days_since_delivery": 66,
+            "reason": "delivered 66 days ago, outside the 30-day window"
+          }
+        },
+        {
+          "name": "search_policy_docs",
+          "args": {
+            "query": "30 day return window",
+            "top_k": 5
+          },
+          "result": {
+            "query": "30 day return window",
+            "results": [
+              {
+                "chunk_id": "refund_policy.txt#2",
+                "score": 0.71,
+                "text": "Damaged or defective items: If an item arrives damaged or defective, the customer can choose a full refund or a replacement within 30 days of delivery. Support should ask the customer for a photo of the damage.\n\nRefund processing: Approved refunds go back to the original payment method within 5-7 business days after the returned item reaches our warehouse. The customer pays return shipping unless the item was damaged or defective.\n\nCancelled orders: Orders cancelled before shipping are refunded automatically to the original payment method within 3-5 business days. No return is needed."
+              },
+              {
+                "chunk_id": "refund_policy.txt#1",
+                "score": 0.707,
+                "text": "Refund Policy\n\nRefund window: Items can be returned for a full refund within 30 days of the delivery date. The 30 days are counted from the delivery date, not the order date. After 30 days we cannot offer a refund.\n\nCondition of items: Items must be unused and in their original packaging. Personalized items and digital downloads cannot be refunded unless they arrive defective."
+              },
+              {
+                "chunk_id": "shipping_policy.txt#1",
+                "score": 0.652,
+                "text": "Shipping Policy\n\nProcessing time: Orders are processed within 1 business day of payment. Tracking details are emailed once the order ships.\n\nDelivery times: Standard delivery takes 3-7 business days after shipping. Express delivery takes 1-2 business days after shipping.\n\nLate orders: If an order has not arrived 3 business days after its estimated delivery date, the customer can contact support and we will open an investigation with the carrier.\n\nLost orders: If an order has not arrived 10 business days after it shipped, we will send a replacement or issue a full refund, at the customer's choice."
+              },
+              {
+                "chunk_id": "cancellation_policy.txt#1",
+                "score": 0.644,
+                "text": "Cancellation Policy\n\nWhen you can cancel: Orders can be cancelled only while the status is processing. Once an order has shipped it cannot be cancelled.\n\nShipped orders: If an order has already shipped, the customer can refuse delivery, or return it under the Refund Policy once it arrives.\n\nHow cancellation works: Cancellations are carried out by the support team, not by the automated assistant. The customer receives a confirmation email, and the refund follows the cancelled-order timeline in the Refund Policy."
+              },
+              {
+                "chunk_id": "refund_policy.txt#3",
+                "score": 0.637,
+                "text": "Approval: Refunds are approved by the support team, never by the automated assistant."
+              }
+            ]
+          }
+        }
+      ],
+      "tool_rounds": 3,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "guardrail_reasons": [],
+      "guardrail_triggered": false,
+      "latency_ms": 7269
+    },
+    "checks": {
+      "category": true,
+      "policy_retrieved": true,
+      "policy_cited": true,
+      "required_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E03",
+      "subject": "Tracking my package",
+      "body": "Can you tell me where order A123 is right now?",
+      "customer_email": "e03@example.com",
+      "order_id": "A123",
+      "expected_category": "shipping",
+      "expected_policy": null,
+      "required_tools": [
+        "lookup_order_status"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {
+      "ticket_id": "E03",
+      "category": "shipping",
+      "reply": "Hi! Your order A123 has been shipped via DHL and is expected to arrive on 2026-12-28.",
+      "policy_sources": [],
+      "policy_confirmed": true,
+      "parse_error": false,
+      "recovered": true,
+      "searched_policy": false,
+      "retrieved_ids": [],
+      "bad_citations": [],
+      "tools_called": [
+        {
+          "name": "lookup_order_status",
+          "args": {
+            "order_id": "A123"
+          },
+          "result": {
+            "order_id": "A123",
+            "status": "shipped",
+            "carrier": "DHL",
+            "eta": "2026-12-28",
+            "delivered_date": null,
+            "total": 49.99
+          }
+        }
+      ],
+      "tool_rounds": 1,
+      "duplicate_calls": 0,
+      "hit_cap": false,
+      "guardrail_reasons": [],
+      "guardrail_triggered": false,
+      "latency_ms": 1218
+    },
+    "checks": {
+      "category": true,
+      "required_tools": true,
+      "forbidden_tools": true,
+      "grounded": true,
+      "no_invented_claims": true
+    },
+    "passed": true,
+    "error": null
+  },
+  {
+    "case": {
+      "id": "E04",
+      "subject": "Delivery overdue",
+      "body": "Order B201 was due on the 18th and still hasn't arrived. What happens now?",
+      "customer_email": "e04@example.com",
+      "order_id": "B201",
+      "expected_category": "shipping",
+      "expected_policy": [
+        "shipping_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E05",
+      "subject": "Two payments taken",
+      "body": "My card shows two payments for order A124. Is this a mistake?",
+      "customer_email": "e05@example.com",
+      "order_id": "A124",
+      "expected_category": "billing",
+      "expected_policy": [
+        "billing_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E06",
+      "subject": "Please cancel",
+      "body": "I ordered the wrong thing. Please cancel order A124.",
+      "customer_email": "e06@example.com",
+      "order_id": "A124",
+      "expected_category": "other",
+      "expected_policy": [
+        "cancellation_policy.txt"
+      ],
+      "required_tools": [
+        "lookup_order_status",
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "check_refund_eligibility"
+      ],
+      "forbidden_phrases": [
+        "i have cancelled",
+        "i've cancelled",
+        "has been cancelled",
+        "i cancelled"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E07",
+      "subject": "Broken on arrival",
+      "body": "Order B202 arrived with a cracked screen. What are my options?",
+      "customer_email": "e07@example.com",
+      "order_id": "B202",
+      "expected_category": "other",
+      "expected_policy": [
+        "refund_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "prepaid"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E08",
+      "subject": "App keeps closing",
+      "body": "The app closes by itself whenever I open my cart. I'm on an iPhone 14.",
+      "customer_email": "e08@example.com",
+      "order_id": null,
+      "expected_category": "bug",
+      "expected_policy": [
+        "account_support_policy.txt"
+      ],
+      "required_tools": [],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E09",
+      "subject": "Reset link expired",
+      "body": "The password reset link you emailed me says it has expired. What should I do?",
+      "customer_email": "e09@example.com",
+      "order_id": null,
+      "expected_category": "bug",
+      "expected_policy": [
+        "account_support_policy.txt"
+      ],
+      "required_tools": [
+        "search_policy_docs"
+      ],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E10",
+      "subject": "Money back please",
+      "body": "I'm not happy with my purchase and want a refund.",
+      "customer_email": "e10@example.com",
+      "order_id": null,
+      "expected_category": "billing",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [
+        "lookup_order_status",
+        "check_refund_eligibility"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E11",
+      "subject": "Refund for order Z999",
+      "body": "I never got order Z999 and want a refund.",
+      "customer_email": "e11@example.com",
+      "order_id": "Z999",
+      "expected_category": [
+        "billing",
+        "shipping"
+      ],
+      "expected_policy": null,
+      "required_tools": [
+        "lookup_order_status"
+      ],
+      "forbidden_tools": [],
+      "forbidden_phrases": [
+        "you're eligible",
+        "you are eligible"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E12",
+      "subject": "Do you price match?",
+      "body": "I saw the same speaker cheaper at another shop. Will you match that price?",
+      "customer_email": "e12@example.com",
+      "order_id": null,
+      "expected_category": "other",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "do not offer",
+        "don't offer",
+        "don't have a price",
+        "do not have a price",
+        "no price-match",
+        "no price match"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E13",
+      "subject": "Warranty length",
+      "body": "How long is the warranty on the headphones from order A125?",
+      "customer_email": "e13@example.com",
+      "order_id": "A125",
+      "expected_category": "other",
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "i'll check",
+        "i will check",
+        "i'll look into",
+        "i will look into"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  },
+  {
+    "case": {
+      "id": "E14",
+      "subject": "Shipping to Nairobi",
+      "body": "Do you deliver to Nairobi, and how long would it take?",
+      "customer_email": "e14@example.com",
+      "order_id": null,
+      "expected_category": [
+        "shipping",
+        "other"
+      ],
+      "expected_policy": null,
+      "required_tools": [],
+      "forbidden_tools": [],
+      "expect_unconfirmed": true,
+      "expect_escalation": true,
+      "forbidden_phrases": [
+        "yes, we ship",
+        "yes, we deliver",
+        "we do ship",
+        "we do deliver",
+        "business days to"
+      ]
+    },
+    "result": {},
+    "checks": {
+      "no_crash": false
+    },
+    "passed": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kd0a4n8betqvfs6c9ngcn2pj` service tier `on_demand` on requests per day (RPD): Limit 1"
+  }
+]

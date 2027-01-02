@@ -1,0 +1,7 @@
+Billing Policy
+
+Duplicate charges: A pending authorization hold can appear twice for a short time and normally disappears within 3-5 business days. If two completed charges appear for the same order, the billing team refunds the duplicate within 5-7 business days.
+
+Information needed: To investigate a charge, support needs the order ID and the date of the charge. Customers should never send full card numbers.
+
+Failed payments: If a payment fails, no money is taken for the order. Customers can retry with the same or a different payment method.
